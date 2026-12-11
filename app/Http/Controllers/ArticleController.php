@@ -103,7 +103,7 @@ class ArticleController extends Controller
             'prix2' => 'nullable',
             'prix3' => 'nullable',
             'menu_id' => 'required', 'exists:menus,id',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
        
         // Gestion des l'images
@@ -112,7 +112,7 @@ class ArticleController extends Controller
             $path = $request->file('image')->storeAs('imgArticles', $filename, 'public');
             $valitData['image'] = '/storage/' . $path;
         } else {
-            dd('Aucun fichier image reçu');
+            $path = $articles->image ;
         }
         
         // modification de l'article
