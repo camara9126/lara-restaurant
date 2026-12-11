@@ -159,7 +159,7 @@
             </div>
 
         
-        <!-- mHero Start -->
+        <!-- Hero Start -->
         <div class="container-xxl py-2 bg-dark hero-header mb-0">
                 <div class="container text-center my-2 pt-2 pb-2">
                     <h1 class="display-3 text-white mb-3 animated slideInDown">Nos Menus</h1>
@@ -175,13 +175,13 @@
         <!-- Hero End -->
 
         @if(count($plats) > 0)
-        <main class="container mt-3 mb-0">
+        <!--<main class="container mt-3 mb-0">
 
             <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
                 <h5 class="section-title ff-secondary text-center text-primary fw-bold">Plats Specials</h5>
             </div>
             <div class="menu-categories">
-                 <!-- Menu Nos Plats Specials-->
+                 
                 @foreach($plats as $plat)
                 <div class="category-card">
                     <div class="category-image" style="background-image: url('{{asset('storage/'.$plat->image)}}');">
@@ -193,7 +193,7 @@
                 @endforeach
             </div>
 
-        </main>
+        </main>-->
         @endif
 
         <!-- Menu Start -->
