@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="crsf-token" content="{{ csrf_token() }}">
-    <title>O'Food - Restaurant Traiteur | Contactez-Nous</title>
+    <title>O'Food - Restaurant Traiteur</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">  
@@ -106,55 +106,55 @@
         </div>
         <div class="modal fade" id="loginModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                <h5 class="modal-title">Faire votre commande speciale en ligne !</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <div class="modal-content">
+                    <div class="modal-header">
+                    <h5 class="modal-title">Faire votre commande speciale en ligne !</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                        <form method="post" action="{{ route('commande.speciale')}}">
+                            @csrf
+                            <div class="mb-3">
+                                <label class="form-label">Nom Complet</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="nom" placeholder="Votre prénom et nom">
+                                </div>
+                            </div>
+    
+                            <div class="mb-3">
+                                <label class="form-label">Téléphone</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="telephone" placeholder="Entrer votre numéro de telephone">
+                                </div>
+                            </div>
+    
+                            <div class="mb-3">
+                                <label class="form-label">Date de Livraison</label>
+                                <div class="input-group">
+                                    <input type="date" class="form-control" name="date" placeholder="Entrer la date de livraison">
+                                </div>
+                            </div>
+    
+                            <div class="mb-3">
+                                <label class="form-label">Details de la commande</label>
+                                <div class="input-group">
+                                    <textarea class="form-control" name="commentaire"></textarea>
+                                </div>
+                            </div>
+    
+                            <button type="submit" class="btn btn-login text-white">Commander</button>
+                        </form>
+                    </div>
                 </div>
-                <div class="modal-body">
-                    @if ($errors->any())
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                    <form method="post" action="{{ route('commande.speciale')}}">
-                        @csrf
-                        <div class="mb-3">
-                            <label class="form-label">Nom Complet</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control" name="nom" placeholder="Votre prénom et nom">
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Téléphone</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control" name="telephone" placeholder="Entrer votre numéro de telephone">
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Date de Livraison</label>
-                            <div class="input-group">
-                                <input type="date" class="form-control" name="date" placeholder="Entrer la date de livraison">
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Details de la commande</label>
-                            <div class="input-group">
-                                <textarea class="form-control" name="commentaire"></textarea>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-login text-white">Commander</button>
-                    </form>
-                </div>
-            </div>
             </div>
         </div>
         
