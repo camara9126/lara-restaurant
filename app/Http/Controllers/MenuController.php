@@ -88,7 +88,7 @@ class MenuController extends Controller
         $request->validate([
             'nom' => 'required','string',
             'description' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         // Gestion des l'images
@@ -97,7 +97,7 @@ class MenuController extends Controller
             $path = $request->file('image')->storeAs('imgCategories', $filename, 'public');
             $request['image'] = '/storage/' . $path;
         } else {
-            dd('Aucun fichier image reçu');
+            $path = $menu->image;
         }
 
         // creation du categorie
