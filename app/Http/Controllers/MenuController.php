@@ -64,7 +64,9 @@ class MenuController extends Controller
     public function show(string $id)
     {   
         $menu= menu::findOrFail($id);
-        $articles= Article::where('menu_id', $menu->id)->get();
+        $articles= Article::where('menu_id', $menu->id)
+                    ->where('statut', 1)
+                    ->get();
 
         return view('home.plat', compact('menu','articles'));
     }

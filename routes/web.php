@@ -12,30 +12,48 @@ use Illuminate\Support\Facades\Route;
 
 // page d'accueil
 Route::get('/', function () {
-    $menus= Menu::where('description','!=', 'plats')->orderBy('nom', 'asc')->get();
-    $plats= Menu::where('description','plats')->latest()->get();
-    $articles= Article::all();
+    $menus= Menu::where('description','!=', 'plats')
+                ->where('statut', 1)
+                ->orderBy('nom', 'asc')->get();
+
+    $plats= Menu::where('description','plats')
+                ->where('statut', 1)
+                ->latest()->get();
+
+    $articles= Article::where('statut', 1)->get();
+
     return view('home.index', compact('menus','articles','plats'));
 })->name('home');
 
 Route::get('/test', function () {
-    $menus= Menu::where('description','!=', 'plats')->latest()->get();
-    $plats= Menu::where('description','plats')->latest()->get();
-    $articles= Article::all();
+    $menus= Menu::where('description','!=', 'plats')
+                ->where('statut', 1)
+                ->latest()->get();
+
+    $plats= Menu::where('description','plats')
+                ->where('statut', 1)
+                ->latest()->get();
+
+    $articles= Article::where('statut', 1)->get();
+    
     return view('home.test', compact('menus','articles','plats'));
 })->name('test');
 
 
 //contact
 Route::get('/contact', function () {
-   // $categorie= Categorie::all();
+   
     return view('home.contact');
 })->name('contact');
 
 //menu
 Route::get('/menu', function () {
-   $menus= Menu::where('description','!=', 'plats')->latest()->get();
-    $plats= Menu::where('description','plats')->latest()->get();
+   $menus= Menu::where('description','!=', 'plats')
+            ->where('statut', 1)
+            ->latest()->get();
+    $plats= Menu::where('description','plats')
+                ->where('statut', 1)
+                ->latest()->get();
 
     return view('home.menu', compact('menus','plats'));
 })->name('menu');
@@ -50,7 +68,6 @@ Route::post('/logout', [UserController::class, 'logout'])->name('logout');
 //Route panier
 Route::resource('/panier',CardController::class);
 //Route::post('/ajout/panier', [CardController::class, 'store'])->name('panier.store');
-//Route::delete('/ajout/{rowId}', [CardController::class, 'destroy'])->name('panier.destroy');
 Route::delete('/ajout/{rowId}', [CardController::class, 'delete'])->name('delete');
 
 // Route mise a jour commande panier
@@ -62,9 +79,7 @@ Route::resource('/personnel', PersonnelController::class)->middleware(['auth','v
 
 //Article
 Route::resource('/darticle', ArticleController::class)->middleware(['auth','verified']);
-//Route::get('/article/{id}',[ArticleController::class, 'show'])->name('article.show');
-//Route::get('/darticle/{id}/edit',[ArticleController::class, 'edit'])->middleware(['auth','verified'])->name('darticle.edit');
-//Route::patch('/darticle/{id}',[ArticleController::class, 'update'])->middleware(['auth','verified'])->name('darticle.update');
+
 
 
 //Dashboard
