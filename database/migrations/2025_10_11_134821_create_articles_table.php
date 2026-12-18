@@ -14,8 +14,11 @@ return new class extends Migration
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
+            $table->string('slug');
             $table->string('description')->nullable();
             $table->string('prix');
+            $table->string('prix2')->nullable();
+            $table->string('prix3')->nullable();
             $table->string('image');
             $table->integer('statut')->default(1);
             $table->foreignId('menu_id')->constrained()->onDelete('cascade');
