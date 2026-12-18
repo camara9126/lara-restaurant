@@ -11,9 +11,21 @@ class MenuController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $menus= Menu::latest()->simplePaginate(5);
+        $query = Menu::latest();
+
+        // Recherche par nom, 
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('nom', 'like', "%{$search}%"); 
+            });
+        }
+
+        $menus= $query->simplePaginate(5)->withQueryString();
+        
         return view('dashboard.menus.index', compact('menus'));
     }
 

@@ -40,6 +40,14 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="table-responsive">
+                                <form class="mb-2">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1">Recherche</label>
+                                        <input type="text"  name="search" value="{{ request('search') }}" placeholder="Rechercher un article." class="form-control">
+                                        <button type="submit" class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i></button>
+                                    </div>
+                                </form>
+
                                 <table class="table table-bordered">
                                     <thead>
                                         <tr>

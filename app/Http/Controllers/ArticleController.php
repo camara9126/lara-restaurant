@@ -11,9 +11,20 @@ class ArticleController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $articles= Article::latest()->simplePaginate(5);
+        $query = Article::latest();
+
+        // Recherche par nom, 
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('nom', 'like', "%{$search}%"); 
+            });
+        }
+
+        $articles= $query->simplePaginate(5)->withQueryString();
         $menus= Menu::all();
 
         return view('dashboard.articles.index', compact('articles','menus'));
