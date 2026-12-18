@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 // page d'accueil
 Route::get('/', function () {
-    $menus= Menu::where('description','!=', 'plats')->latest()->get();
+    $menus= Menu::where('description','!=', 'plats')->orderBy('nom', 'asc')->get();
     $plats= Menu::where('description','plats')->latest()->get();
     $articles= Article::all();
     return view('home.index', compact('menus','articles','plats'));
