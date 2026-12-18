@@ -41,6 +41,7 @@ class ArticleController extends Controller
             'prix3' => 'nullable',
             'menu_id' => 'required', 'exists:menus,id',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'statut'
         ]);
        
         // Gestion des l'images
@@ -61,6 +62,7 @@ class ArticleController extends Controller
             'prix3' => $request->prix3 ?? null,
             'menu_id' => $request->menu_id,
             'image' => $path,
+            'statut' => $request->statut ?? 1
         ]);
 
          //dd($articles);
@@ -104,6 +106,7 @@ class ArticleController extends Controller
             'prix3' => 'nullable',
             'menu_id' => 'required', 'exists:menus,id',
             'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'statut'
         ]);
        
         // Gestion des l'images
@@ -124,10 +127,11 @@ class ArticleController extends Controller
             'prix3' => $request->prix3 ?? null,
             'menu_id' => $request->menu_id,
             'image' => $path,
+            'statut' => $request->statut ?? 1
         ]);
             
              //dd($articles);
-            return redirect()->route('darticle.index', compact('articles'))->with('success', 'Plat modifie avec success.');
+            return redirect()->route('darticle.index', compact('articles'))->with('success', 'Plat mise a jour avec success.');
     }
 
     /**

@@ -80,7 +80,7 @@
                                     </select>
                                 </div>
                             </div> 
-                            <div class="row">
+                            <div class="row mt-3">
                                 <div class="col-md-4 form-group">
                                     <label for="price">Prix</label> <span class="text-danger">*</span>
                                     <input type="text" name="prix" value="{{$articles->prix}}" id="prix" class="form-control">
@@ -94,9 +94,26 @@
                                     <input type="text" name="prix3" value="{{$articles->prix3}}" id="prix" class="form-control">
                                 </div>
                             </div>
-                            <div class=" col-md-8 form-group">
-                                <label for="content">Description</label> <span class="text-danger">*</span>
-                                <textarea name="description" id="content" cols="10" rows="5" class="form-control">{{$articles->description}}</textarea>
+                            <div class="row mt-3">
+                                <div class=" col-md-8 form-group">
+                                    <label for="content">Description</label> <span class="text-danger">*</span>
+                                    <textarea name="description" id="content" cols="10" rows="5" class="form-control">{{$articles->description}}</textarea>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label for="">Statut</label>
+                                    <div class="form-control">
+                                        <input class="form-check-input" type="radio" name="statut" id="exampleRadios1" value="1" checked>
+                                        <label class="form-check-label" for="exampleRadios1">
+                                            Activer
+                                        </label>
+                                    </div>
+                                    <div class="form-control">
+                                        <input class="form-check-input" type="radio" name="statut" id="exampleRadios2" value="0">
+                                        <label class="form-check-label" for="exampleRadios2">
+                                            Desactiver
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

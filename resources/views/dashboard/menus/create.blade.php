@@ -63,6 +63,23 @@
                                     <input type="text" name="nom" id="name" class="form-control">
                                 </div>
                                 <div class="col-md-6 form-group">
+                                    <label for="">Statut</label>
+                                    <div class="form-control">
+                                        <input class="form-check-input" type="radio" name="statut" id="exampleRadios1" value="1" checked>
+                                        <label class="form-check-label" for="exampleRadios1">
+                                            Activer
+                                        </label>
+                                    </div>
+                                    <div class="form-control">
+                                        <input class="form-check-input" type="radio" name="statut" id="exampleRadios2" value="0">
+                                        <label class="form-check-label" for="exampleRadios2">
+                                            Desactiver
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-10 form-group">
                                     <label for="">Description</label>
                                     <textarea name="description" id="content" cols="10" rows="5" class="form-control"></textarea>
                                 </div>

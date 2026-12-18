@@ -29,12 +29,29 @@
                                     <img src="{{asset('storage/'.$menu->image)}}" width="100" alt="">
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row mt-3">
                                 <div class="col-md-6 form-group">
                                     <label for="">Nom</label>
                                     <input type="text" value="{{$menu->nom}}" name="nom" id="name" class="form-control">
                                 </div>
                                 <div class="col-md-6 form-group">
+                                    <label for="">Statut</label>
+                                    <div class="form-control">
+                                        <input class="form-check-input" type="radio" name="statut" id="exampleRadios1" value="1" checked>
+                                        <label class="form-check-label" for="exampleRadios1">
+                                            Activer
+                                        </label>
+                                    </div>
+                                    <div class="form-control">
+                                        <input class="form-check-input" type="radio" name="statut" id="exampleRadios2" value="0">
+                                        <label class="form-check-label" for="exampleRadios2">
+                                            Desactiver
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            </div class="row mt-3">
+                                <div class="col-md-10 form-group">
                                     <label for="">Description</label>
                                     <textarea name="description" id="content" cols="10" rows="5" class="form-control">{{$menu->description}}</textarea>
                                 </div>
@@ -46,5 +63,5 @@
                                 <button type="submit" class="btn btn-outline-success">Ajouter</button>
                             </h2>
                     </div>
-            </form>
+        </form>
 @include('partials.footer')

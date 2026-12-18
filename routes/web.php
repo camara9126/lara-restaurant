@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 // page d'accueil
 Route::get('/', function () {
-    $menus= Menu::where('description','!=', 'plats')->latest()->get();
+    $menus= Menu::where('description','!=', 'plats')->orderBy('nom', 'asc')->get();
     $plats= Menu::where('description','plats')->latest()->get();
     $articles= Article::all();
     return view('home.index', compact('menus','articles','plats'));
@@ -58,7 +58,7 @@ Route::get('/panier/plus/{rowId}', [CardController::class, 'plus'])->name('panie
 Route::get('/panier/moins/{rowId}', [CardController::class, 'moins'])->name('panier.moins');
 
 //Route personnel
-Route::resource('/personnel', PersonnelController::class);
+Route::resource('/personnel', PersonnelController::class)->middleware(['auth','verified']);;
 
 //Article
 Route::resource('/darticle', ArticleController::class)->middleware(['auth','verified']);

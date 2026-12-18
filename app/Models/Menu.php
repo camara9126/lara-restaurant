@@ -10,6 +10,7 @@ class Menu extends Model
         'nom',
         'description',
         'image',
+        'statut'
     ];
 
      public function articles()

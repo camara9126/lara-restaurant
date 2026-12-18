@@ -35,6 +35,7 @@ class MenuController extends Controller
             'nom' => 'required','string',
             'description' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'statut',
         ]);
 
         // Gestion des l'images
@@ -51,6 +52,7 @@ class MenuController extends Controller
             'nom' => $request->nom,
             'description' => $request->description,
             'image' => $path,
+            'statut' => $request->statut ?? 1
         ]);
         // dd($categories);
         return redirect()->route('dmenu.index', compact('categories'))->with('success', 'Menu crée avec success.');
@@ -89,6 +91,7 @@ class MenuController extends Controller
             'nom' => 'required','string',
             'description' => 'required',
             'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'statut'
         ]);
 
         // Gestion des l'images
@@ -105,9 +108,10 @@ class MenuController extends Controller
             'nom' => $request->nom,
             'description' => $request->description,
             'image' => $path,
+            'statut' => $request->statut ?? 1
         ]);
         // dd($categories);
-        return redirect()->route('dmenu.index', compact('menu'))->with('success', 'Menu crée avec success.');
+        return redirect()->route('dmenu.index', compact('menu'))->with('success', 'Menu mise a jour avec success.');
     }
 
     /**

@@ -48,8 +48,9 @@
                                             <th scope="col">Nom</th>
                                             <th scope="col">Menu</th>
                                             <th scope="col">Prix</th>
-                                            <th scope="col">Date Creation</th>
-                                        <!-- <th scope="col">Statut</th> -->
+                                            <!-- <th scope="col">Date Creation</th> -->
+                                            <th scope="col">Statut</th>
+                                            <th scope="col">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -68,9 +69,12 @@
                                                 @endforeach
                                             </td>
                                             <td>{{$art->prix}}</td>
-                                            <td>{{$art->created_at}}</td>
+                                            <!-- <td>{{$art->created_at}}</td> -->
+                                           <td>
+                                                <span class="text-{{$art->statut ? 'success' : 'danger' }}">{{$art->statut ? 'activé' : 'desactivé'}}</span>
+                                            </td>
                                             <td>
-                                            <a href="{{route('darticle.edit',$art->id)}}" class="btn btn-outline-primary"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                                <a href="{{route('darticle.edit',$art->id)}}" class="btn btn-outline-primary"><i class="fa fa-eye" aria-hidden="true"></i></a>
                                                 <!--<a href="" class="btn btn-outline-warning"><i class="fa fa-check" aria-hidden="true"></i></a>-->
                                                 <form action="{{route('darticle.destroy', $art->id)}}" type="button" method="post" onsubmit="return confirm('Supprimer ?')">
                                                     @csrf

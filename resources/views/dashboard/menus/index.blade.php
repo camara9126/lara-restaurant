@@ -48,7 +48,8 @@
                                             <th scope="col">#</th>
                                             <th scope="col">Image</th>
                                             <th scope="col">Nom</th>
-                                            <th scope="col">Description</th>
+                                            <!-- <th scope="col">Description</th> -->
+                                            <th scope="col">Statut</th>
                                             <th scope="col">Action</th>
                                         </tr>
                                     </thead>
@@ -60,7 +61,10 @@
                                                 <img src="{{asset('storage/'.$menu->image)}}" width="100" alt="{{$menu->nom}}">
                                             </td>
                                             <td>{{$menu->nom}}</td>
-                                            <td>{{$menu->description}}</td>
+                                            <!-- <td>{{$menu->description}}</td> -->
+                                            <td>
+                                                <span class="text-{{$menu->statut ? 'success' : 'danger' }}">{{$menu->statut ? 'activé' : 'desactivé'}}</span>
+                                            </td>
                                             <td>
                                             <a href="{{route('dmenu.edit',$menu->id)}}" class="btn btn-outline-primary"><i class="fa fa-eye" aria-hidden="true"></i></a>
                                             <!--<a href="" class="btn btn-outline-warning"><i class="fa fa-pencil" aria-hidden="true"></i></a>-->
