@@ -52,6 +52,35 @@
     </div>
     
 
+    <script>
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('my-install-btn').style.display = 'inline-block';
+        });
+
+        function triggerInstall() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choice) => {
+                if (choice.outcome === 'accepted') {
+                    document.getElementById('my-install-btn').style.display = 'none';
+                }
+                deferredPrompt = null;
+            });
+        }
+
+        // iOS Safari n'a pas beforeinstallprompt, afficher directement les instructions
+        if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) {
+            document.getElementById('my-install-btn').style.display = 'inline-block';
+            document.getElementById('my-install-btn').onclick = function() {
+                alert('Appuyez sur le bouton Partager en bas de Safari, puis sélectionnez « Sur l\'écran d\'accueil »');
+            };
+        }
+    </script>
+
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
